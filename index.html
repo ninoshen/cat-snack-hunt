@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Snack Hunt</title>
+  <meta name="description" content="Sneak through a dark house, find the dried fish and don't wake the robot vacuum.">
+  <meta name="theme-color" content="#17162f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cat Snack Hunt</h1>
+    <dl class="stats">
+      <div><dt>Level</dt><dd id="level">1</dd></div>
+      <div><dt>Fish</dt><dd id="fish">0 / 0</dd></div>
+      <div><dt>Lives</dt><dd id="lives">3</dd></div>
+      <div><dt>Time</dt><dd id="time">0:00</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="canvas" role="img" aria-label="A dark house seen from above, with a cat, dried fish and a robot vacuum"></canvas>
+      <div class="message" id="message">
+        <div class="card">
+          <p class="stars" id="message-stars" hidden></p>
+          <h2 id="message-title"></h2>
+          <p id="message-text"></p>
+          <div class="card-buttons">
+            <button type="button" id="message-button"></button>
+            <button type="button" id="share" class="link" hidden>Copy result</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </main>
+
+  <div class="controls">
+    <div class="pad" id="pad">
+      <button type="button" data-direction="up" aria-label="Up">▲</button>
+      <button type="button" data-direction="left" aria-label="Left">◀</button>
+      <button type="button" data-direction="down" aria-label="Down">▼</button>
+      <button type="button" data-direction="right" aria-label="Right">▶</button>
+    </div>
+    <button type="button" id="meow" class="meow">Meow (<span id="meows">3</span> left)</button>
+  </div>
+
+  <footer>
+    <span id="house-name"></span>
+    <button type="button" id="daily" class="link">Today's house</button>
+    <button type="button" id="new-house" class="link">Random house</button>
+    <button type="button" id="copy" class="link">Copy link</button>
+    <button type="button" id="sound" class="link"></button>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
